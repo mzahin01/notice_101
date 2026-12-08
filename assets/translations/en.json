@@ -1,0 +1,94 @@
+{
+  "app_title": "Notice 101",
+  "notices": {
+    "title": "Notices",
+    "unread_badge": "{} unread",
+    "mark_all_read": "Mark all read",
+    "more": "More options",
+    "loading": "Loading notices"
+  },
+  "filter": {
+    "label": "Filter notices",
+    "all": "All",
+    "unread": "Unread",
+    "category_label": "Filter by category"
+  },
+  "category": {
+    "general": "General",
+    "classes": "Classes",
+    "exams": "Exams"
+  },
+  "card": {
+    "new": "New",
+    "unread": "Unread",
+    "read": "Read",
+    "expanded": "Expanded",
+    "collapsed": "Collapsed",
+    "open_hint": "Open notice",
+    "close_hint": "Close notice",
+    "attachment": "Open attachment",
+    "attachment_failed": "Couldn't open the attachment.",
+    "swipe_to_read": "Mark as read",
+    "swipe_to_unread": "Mark as unread"
+  },
+  "time": {
+    "am": "AM",
+    "pm": "PM",
+    "dawn": "Dawn",
+    "morning": "Morning",
+    "noon": "Noon",
+    "afternoon": "Afternoon",
+    "evening": "Evening",
+    "night": "Night"
+  },
+  "empty": {
+    "title": "No notices yet",
+    "body": "New notices from your school show up here.",
+    "caught_up_title": "You're all caught up",
+    "caught_up_body": "You've read every notice. Nice work!",
+    "category_title": "Nothing here",
+    "category_body": "There are no notices in this category right now."
+  },
+  "error": {
+    "load_title": "Couldn't load notices",
+    "offline": "You're offline. Check your connection and try again.",
+    "server": "Something went wrong on our side. Please try again.",
+    "unexpected": "Something went wrong. Please try again.",
+    "refresh_failed": "Couldn't refresh. Showing the notices you already have.",
+    "refresh_offline": "You're offline. Showing the notices you already have."
+  },
+  "save": {
+    "failed_one": "Couldn't save that. The notice is unread again.",
+    "failed_unread": "Couldn't mark it as unread. It's back to read.",
+    "failed_all": "Couldn't mark all as read. Those notices are unread again.",
+    "failed_many": "Couldn't save some changes. They're back as they were.",
+    "marked_read": "Marked as read",
+    "marked_unread": "Marked as unread"
+  },
+  "action": {
+    "retry": "Retry",
+    "undo": "Undo"
+  },
+  "settings": {
+    "language": "Language",
+    "theme": "Theme",
+    "theme_system": "System",
+    "theme_light": "Light",
+    "theme_dark": "Dark",
+    "debug": "Debug switch"
+  },
+  "debug": {
+    "title": "Debug switch",
+    "subtitle": "Each switch works once, then turns itself off.",
+    "fail_load": "Fail next load",
+    "fail_load_hint": "The next fetch or refresh returns a server error.",
+    "fail_save": "Fail next save",
+    "fail_save_hint": "The next mark-as-read returns a server error.",
+    "reload": "Reload from scratch",
+    "reload_hint": "Clears the list and loads again, to see the skeleton or error."
+  },
+  "language": {
+    "en": "English",
+    "bn": "বাংলা"
+  }
+}

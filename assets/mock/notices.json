@@ -1,0 +1,126 @@
+{
+  "notices": [
+    {
+      "id": "n_001",
+      "category": "classes",
+      "title_en": "Class rescheduled",
+      "title_bn": "ক্লাসের সময় পরিবর্তন",
+      "body_en": "Tomorrow's Math class moves from 4 PM to 5 PM.",
+      "body_bn": "আগামীকালের গণিত ক্লাস বিকাল ৪টার বদলে ৫টায় হবে।",
+      "published_at": "09:45:00",
+      "is_read": false
+    },
+    {
+      "id": "n_002",
+      "category": "general",
+      "title_en": "Holiday notice",
+      "title_bn": "ছুটির বিজ্ঞপ্তি",
+      "body_en": "Classes will be off on Monday for the national holiday.",
+      "body_bn": "জাতীয় ছুটির কারণে সোমবার ক্লাস বন্ধ থাকবে।",
+      "published_at": "11:59:59",
+      "is_read": true
+    },
+    {
+      "id": "n_003",
+      "category": "exams",
+      "title_en": "Exam reminder",
+      "title_bn": "পরীক্ষার অনুস্মারক",
+      "body_en": "Model Test 2 starts tomorrow at 10 AM. Be ready 10 minutes early.",
+      "body_bn": "মডেল টেস্ট ২ আগামীকাল সকাল ১০টায় শুরু হবে। ১০ মিনিট আগে প্রস্তুত থাকুন।",
+      "published_at": "16:00:01",
+      "is_read": false
+    },
+    {
+      "id": "n_004",
+      "category": "general",
+      "title_en": "App update available",
+      "title_bn": "অ্যাপের নতুন সংস্করণ এসেছে",
+      "body_en": "Update the app to get the latest fixes and features.",
+      "body_bn": "সর্বশেষ ফিক্স ও ফিচার পেতে অ্যাপ আপডেট করুন।",
+      "published_at": "17:30:00",
+      "is_read": true
+    },
+    {
+      "id": "n_005",
+      "category": "classes",
+      "title_en": "Live class recording available",
+      "title_bn": "লাইভ ক্লাসের রেকর্ডিং পাওয়া যাচ্ছে",
+      "body_en": "Yesterday's English class recording is now available.",
+      "body_bn": "গতকালের ইংরেজি ক্লাসের রেকর্ডিং এখন পাওয়া যাচ্ছে।",
+      "published_at": "19:00:00",
+      "is_read": true
+    },
+    {
+      "id": "n_006",
+      "category": "exams",
+      "title_en": "Model Test 1 results published",
+      "title_bn": "মডেল টেস্ট ১-এর ফল প্রকাশ",
+      "body_en": "Your Model Test 1 results are ready. Open the result sheet to see your marks in each subject. If you think a mark is wrong, ask for a recheck by Thursday.",
+      "body_bn": "মডেল টেস্ট ১-এর ফল প্রকাশিত হয়েছে। প্রতিটি বিষয়ের নম্বর দেখতে ফলাফল শিট খুলুন। কোনো নম্বর ভুল মনে হলে বৃহস্পতিবারের মধ্যে পুনর্মূল্যায়নের আবেদন করুন।",
+      "published_at": "18:15:00",
+      "is_read": false,
+      "link": "https://example.com/results/model-test-1"
+    },
+    {
+      "id": "n_007",
+      "category": "classes",
+      "title_en": "New Physics chapter starts Sunday",
+      "title_bn": "রবিবার থেকে পদার্থবিজ্ঞানের নতুন অধ্যায়",
+      "body_en": "We begin the chapter on Motion this Sunday. Please revise vectors before class.",
+      "body_bn": "এই রবিবার গতি অধ্যায় শুরু হবে। ক্লাসের আগে ভেক্টর অংশটি ঝালিয়ে নিন।",
+      "published_at": "08:30:00",
+      "is_read": false
+    },
+    {
+      "id": "n_008",
+      "category": "general",
+      "title_en": "Scheduled maintenance tonight",
+      "title_bn": "আজ রাতে রক্ষণাবেক্ষণ",
+      "body_en": "The app will be unavailable from 2 AM to 4 AM while we make improvements.",
+      "body_bn": "উন্নয়নকাজের জন্য রাত ২টা থেকে ৪টা পর্যন্ত অ্যাপ বন্ধ থাকবে।",
+      "published_at": "20:10:00",
+      "is_read": false
+    },
+    {
+      "id": "n_009",
+      "category": "exams",
+      "title_en": "Weekly quiz syllabus",
+      "title_bn": "সাপ্তাহিক কুইজের সিলেবাস",
+      "body_en": "This week's quiz covers Chemistry chapters 3 and 4. It has 25 questions and lasts 20 minutes.",
+      "body_bn": "এ সপ্তাহের কুইজ হবে রসায়নের ৩য় ও ৪র্থ অধ্যায় থেকে। প্রশ্ন ২৫টি, সময় ২০ মিনিট।",
+      "published_at": "14:20:00",
+      "is_read": true,
+      "link": "https://example.com/syllabus/weekly-quiz"
+    },
+    {
+      "id": "n_010",
+      "category": "classes",
+      "title_en": "Extra problem-solving class",
+      "title_bn": "অতিরিক্ত সমস্যা সমাধান ক্লাস",
+      "body_en": "Join an extra Higher Math problem-solving class on Friday at 3 PM. Bring the questions you found difficult.",
+      "body_bn": "শুক্রবার বিকাল ৩টায় উচ্চতর গণিতের অতিরিক্ত সমস্যা সমাধান ক্লাসে যোগ দিন। যেসব প্রশ্ন কঠিন লেগেছে, সঙ্গে রাখুন।",
+      "published_at": "12:00:00",
+      "is_read": false
+    },
+    {
+      "id": "n_011",
+      "category": "general",
+      "title_en": "Complete your profile",
+      "title_bn": "প্রোফাইল সম্পূর্ণ করুন",
+      "body_en": "Add your class and school so we can show you the right courses.",
+      "body_bn": "সঠিক কোর্স দেখাতে আপনার শ্রেণি ও স্কুলের নাম যোগ করুন।",
+      "published_at": "10:05:00",
+      "is_read": true
+    },
+    {
+      "id": "n_012",
+      "category": "general",
+      "title_en": "Share your feedback",
+      "title_bn": "আপনার মতামত জানান",
+      "body_en": "Tell us what is working and what is not. The survey takes two minutes.",
+      "body_bn": "কী ভালো লাগছে আর কী লাগছে না, আমাদের জানান। জরিপে সময় লাগবে দুই মিনিট।",
+      "published_at": "21:00:00",
+      "is_read": true
+    }
+  ]
+}
