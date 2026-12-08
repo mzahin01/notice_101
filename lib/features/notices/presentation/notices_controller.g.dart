@@ -74,7 +74,7 @@ final class NoticesControllerProvider
   }
 }
 
-String _$noticesControllerHash() => r'f7df6c353d5518c468c6bfc7e28fc6d12173d6cb';
+String _$noticesControllerHash() => r'cd000779fe06353f9ae8852e6ef320cdccb3bb90';
 
 /// Loads notices and keeps read state optimistic.
 ///

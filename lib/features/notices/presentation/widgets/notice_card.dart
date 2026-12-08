@@ -140,7 +140,7 @@ class NoticeCard extends StatelessWidget {
                               child: Text(
                                 title,
                                 style: text.titleSmall?.copyWith(
-                                  color: unread
+                                  color: unread || expanded
                                       ? colors.text
                                       : colors.textQuiet,
                                   fontWeight: unread
