@@ -137,6 +137,48 @@ void main() {
     expect(find.text("You're all caught up"), findsOneWidget);
   });
 
+  testWidgets('swiping flips read state, and Undo reverses it after the save', (
+    tester,
+  ) async {
+    await pumpNoticeApp(tester, repo: repo);
+    await loadWith(tester, seed);
+
+    await tester.drag(
+      find.byKey(const ValueKey('notice-D')),
+      const Offset(-500, 0),
+    );
+    await pumpFor(tester, 1000);
+    expect(badgeText(tester), '4');
+    expect(find.text('Marked as unread'), findsOneWidget);
+    expect(repo.saves.single.isRead, isFalse);
+
+    await tester.tap(find.widgetWithText(SnackBarAction, 'Undo'));
+    await pumpFor(tester);
+    expect(badgeText(tester), '3');
+    expect(repo.saves, hasLength(1), reason: 'undo waits for the first save');
+
+    repo.saves.single.succeed();
+    await pumpFor(tester);
+    expect(repo.saves, hasLength(2));
+    expect(repo.saves.last.isRead, isTrue);
+  });
+
+  testWidgets('an attachment chip shows on an open notice with a link', (
+    tester,
+  ) async {
+    await pumpNoticeApp(tester, repo: repo);
+    await loadWith(tester, [
+      notice('L', isRead: true, link: 'https://example.com/a'),
+    ]);
+    final chip = find.byKey(const ValueKey('attachment-L'));
+    expect(chip, findsNothing);
+
+    await tester.tap(find.text('Title L'));
+    await pumpFor(tester);
+    expect(chip, findsOneWidget);
+    expect(find.text('Open attachment'), findsOneWidget);
+  });
+
   testWidgets('Bangla fits a 360 px phone at 1.5x text', (tester) async {
     tester.view.physicalSize = const Size(360, 740) * 3;
     tester.view.devicePixelRatio = 3;

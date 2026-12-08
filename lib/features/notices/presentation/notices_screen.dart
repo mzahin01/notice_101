@@ -1,9 +1,15 @@
+import 'dart:async';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:url_launcher/url_launcher.dart';
 
+import '../../../core/theme/app_radius.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/state_message.dart';
+import '../domain/notice.dart';
 import 'notice_labels.dart';
 import 'notices_controller.dart';
 import 'notices_state.dart';
@@ -217,16 +223,129 @@ class _Body extends ConsumerWidget {
         separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.sm),
         itemBuilder: (context, index) {
           final notice = notices[index];
-          return NoticeCard(
-            key: ValueKey('notice-${notice.id}'),
-            notice: notice,
-            expanded: state.expandedId == notice.id,
-            onTap: () => controller.tap(notice.id),
+          void toggle() => _toggleRead(context, ref, notice);
+          return Dismissible(
+            key: ValueKey('swipe-${notice.id}'),
+            // The card never leaves: a swipe flips read state and snaps back.
+            confirmDismiss: (_) async {
+              toggle();
+              return false;
+            },
+            background: _SwipeBackground(
+              isRead: notice.isRead,
+              alignment: AlignmentDirectional.centerStart,
+            ),
+            secondaryBackground: _SwipeBackground(
+              isRead: notice.isRead,
+              alignment: AlignmentDirectional.centerEnd,
+            ),
+            child: NoticeCard(
+              key: ValueKey('notice-${notice.id}'),
+              notice: notice,
+              expanded: state.expandedId == notice.id,
+              onTap: () => controller.tap(notice.id),
+              onToggleRead: toggle,
+              onOpenLink: notice.link == null
+                  ? null
+                  : () => _openLink(context, notice.link!),
+            ),
           );
         },
       );
     }
 
     return RefreshIndicator(onRefresh: controller.refresh, child: child);
+  }
+
+  /// Swipe: flip read state at once and offer Undo. Undo waits for the first
+  /// save to finish, then sends the reverse.
+  void _toggleRead(BuildContext context, WidgetRef ref, Notice notice) {
+    final wasRead = notice.isRead;
+    unawaited(
+      ref
+          .read(noticesControllerProvider.notifier)
+          .setRead(notice.id, isRead: !wasRead),
+    );
+    final messenger = ScaffoldMessenger.of(context)..hideCurrentSnackBar();
+    messenger.showSnackBar(
+      SnackBar(
+        key: const ValueKey('undo-snackbar'),
+        content: Text(
+          context.tr(wasRead ? 'save.marked_unread' : 'save.marked_read'),
+        ),
+        duration: const Duration(seconds: 4),
+        persist: false,
+        action: SnackBarAction(
+          label: context.tr('action.undo'),
+          onPressed: () => ref
+              .read(noticesControllerProvider.notifier)
+              .setRead(notice.id, isRead: wasRead),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _openLink(BuildContext context, String link) async {
+    final failed = context.tr('card.attachment_failed');
+    final messenger = ScaffoldMessenger.of(context);
+    final uri = Uri.tryParse(link);
+    var opened = false;
+    if (uri != null) {
+      try {
+        opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
+      } on PlatformException {
+        opened = false;
+      }
+    }
+    if (!opened) {
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(failed)));
+    }
+  }
+}
+
+class _SwipeBackground extends StatelessWidget {
+  const _SwipeBackground({required this.isRead, required this.alignment});
+
+  final bool isRead;
+  final AlignmentGeometry alignment;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: scheme.primary,
+        borderRadius: AppRadius.allMd,
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
+        child: Align(
+          alignment: alignment,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                isRead
+                    ? Icons.mark_email_unread_rounded
+                    : Icons.mark_email_read_rounded,
+                color: scheme.onPrimary,
+              ),
+              const SizedBox(width: AppSpacing.sm),
+              Text(
+                context.tr(
+                  isRead ? 'card.swipe_to_unread' : 'card.swipe_to_read',
+                ),
+                style: TextStyle(
+                  color: scheme.onPrimary,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }
