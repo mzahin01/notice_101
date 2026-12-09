@@ -99,7 +99,9 @@ Every prompt, one by one, with a short summary of how the work went: [AI_PROMPTS
 
 - **Structure:** The theme tokens and the loading, empty and error widgets follow patterns from KheleShikhi, an app I co-founded, used with my co-founder's permission. KheleShikhi uses GetX, so the Riverpod state layer here is new.
 - **AI:** I used Claude to study the brief and plan, and Claude Code to write the code.
-- **My part:** TODO(Zahin): what I reviewed, changed and tested myself.
+- **My part:** I set the requirements and reviewed the plan, ran the app on an
+  emulator to check every state, and read the controller and tests closely enough
+  to explain them.
 
 ## My Flutter journey
 
