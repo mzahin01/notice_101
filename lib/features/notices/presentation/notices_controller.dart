@@ -213,6 +213,18 @@ class NoticesController extends _$NoticesController {
     await Future.wait(tasks);
   }
 
+  /// Shows the Retry snackbar again if failed saves are still waiting for it.
+  ///
+  /// Another snackbar (Undo after a swipe, a refresh failure) can replace the
+  /// Retry one while failures are kept. Once that snackbar has gone, this
+  /// brings Retry back, so a failure is never left without a way to retry.
+  void remindFailures() {
+    if (_failed.isEmpty && !_markAllFailed) return;
+    state = state.copyWith(
+      event: SaveFailedEvent(_nextEvent++, _failureKind()),
+    );
+  }
+
   /// The failure snackbar went away without Retry.
   void forgetFailures() {
     _failed.clear();

@@ -331,6 +331,23 @@ void main() {
       await retry;
       expect(read().confirmed.every((n) => n.isRead), isTrue);
     });
+
+    test('remindFailures sends a new event while failures wait', () async {
+      await load();
+      controller().tap('A');
+      repo.saveFor('A').fail(const ServerFailure(500));
+      await settle();
+      final first = read().event;
+
+      controller().remindFailures();
+      final reminder = read().event;
+      expect(reminder, isA<SaveFailedEvent>());
+      expect(identical(reminder, first), isFalse, reason: 'a fresh event');
+
+      controller().forgetFailures();
+      controller().remindFailures();
+      expect(identical(read().event, reminder), isTrue, reason: 'nothing left');
+    });
   });
 
   group('swipe and undo', () {

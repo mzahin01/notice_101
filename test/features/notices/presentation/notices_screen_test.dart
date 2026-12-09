@@ -163,6 +163,38 @@ void main() {
     expect(repo.saves.last.isRead, isTrue);
   });
 
+  testWidgets('a swipe over the Retry snackbar brings Retry back after Undo', (
+    tester,
+  ) async {
+    await pumpNoticeApp(tester, repo: repo);
+    await loadWith(tester, seed);
+
+    await tester.tap(find.text('Title A'));
+    await pumpFor(tester);
+    repo.saveFor('A').fail(const ServerFailure(500));
+    await pumpFor(tester, 1000);
+    expect(find.widgetWithText(SnackBarAction, 'Retry'), findsOneWidget);
+
+    // A swipe on another notice replaces Retry with Undo.
+    await tester.drag(
+      find.byKey(const ValueKey('notice-D')),
+      const Offset(-500, 0),
+    );
+    await pumpFor(tester, 1000);
+    expect(find.widgetWithText(SnackBarAction, 'Undo'), findsOneWidget);
+    repo.saveFor('D').succeed();
+
+    // Undo times out after 4 s and slides away; then Retry comes back for A.
+    await pumpFor(tester, 7000);
+    expect(find.widgetWithText(SnackBarAction, 'Undo'), findsNothing);
+    await pumpFor(tester); // let Retry slide in
+    expect(find.widgetWithText(SnackBarAction, 'Retry'), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(SnackBarAction, 'Retry'));
+    await pumpFor(tester);
+    expect(repo.saves.where((s) => s.id == 'A'), hasLength(2));
+  });
+
   testWidgets('an attachment chip shows on an open notice with a link', (
     tester,
   ) async {

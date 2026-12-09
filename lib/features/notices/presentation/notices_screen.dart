@@ -116,7 +116,7 @@ class NoticesScreen extends ConsumerWidget {
           }
         });
       case RefreshFailedEvent(:final failure):
-        messenger.showSnackBar(
+        final shown = messenger.showSnackBar(
           SnackBar(
             key: const ValueKey('refresh-failed-snackbar'),
             content: Text(context.refreshFailureText(failure)),
@@ -129,6 +129,7 @@ class NoticesScreen extends ConsumerWidget {
             ),
           ),
         );
+        _remindAfter(context, ref, shown);
     }
   }
 }
@@ -247,7 +248,7 @@ class _Body extends ConsumerWidget {
               onToggleRead: toggle,
               onOpenLink: notice.link == null
                   ? null
-                  : () => _openLink(context, notice.link!),
+                  : () => _openLink(context, ref, notice.link!),
             ),
           );
         },
@@ -267,7 +268,7 @@ class _Body extends ConsumerWidget {
           .setRead(notice.id, isRead: !wasRead),
     );
     final messenger = ScaffoldMessenger.of(context)..hideCurrentSnackBar();
-    messenger.showSnackBar(
+    final shown = messenger.showSnackBar(
       SnackBar(
         key: const ValueKey('undo-snackbar'),
         content: Text(
@@ -283,9 +284,14 @@ class _Body extends ConsumerWidget {
         ),
       ),
     );
+    _remindAfter(context, ref, shown);
   }
 
-  Future<void> _openLink(BuildContext context, String link) async {
+  Future<void> _openLink(
+    BuildContext context,
+    WidgetRef ref,
+    String link,
+  ) async {
     final failed = context.tr('card.attachment_failed');
     final messenger = ScaffoldMessenger.of(context);
     final uri = Uri.tryParse(link);
@@ -297,12 +303,27 @@ class _Body extends ConsumerWidget {
         opened = false;
       }
     }
-    if (!opened) {
-      messenger
-        ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(failed)));
+    if (!opened && context.mounted) {
+      messenger.hideCurrentSnackBar();
+      final shown = messenger.showSnackBar(SnackBar(content: Text(failed)));
+      _remindAfter(context, ref, shown);
     }
   }
+}
+
+/// A snackbar other than Retry may have pushed the Retry one aside (only one
+/// shows at a time). When it closes by itself, ask the controller to show
+/// Retry again if failed saves are still waiting. If a newer snackbar replaced
+/// it instead (`hide`), that one takes over this job.
+void _remindAfter(
+  BuildContext context,
+  WidgetRef ref,
+  ScaffoldFeatureController<SnackBar, SnackBarClosedReason> shown,
+) {
+  shown.closed.then((reason) {
+    if (reason == SnackBarClosedReason.hide || !context.mounted) return;
+    ref.read(noticesControllerProvider.notifier).remindFailures();
+  });
 }
 
 class _SwipeBackground extends StatelessWidget {
