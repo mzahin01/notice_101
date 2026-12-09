@@ -3,6 +3,12 @@
 Every prompt used to plan and build Notice 101, in order and word for word.
 Planning happened in Claude chat; the code was written with Claude Code.
 
+| Stage | Prompts |
+|---|---|
+| Planning, in Claude chat | 1–5 |
+| Building, in Claude Code | 6–7 |
+| After the build, in Claude Code | 8–10 |
+
 ## Planning, in Claude chat
 
 ### 1
@@ -489,3 +495,59 @@ In Bangla, short:
 
 Start with phase 1 now.
 ````
+
+## After the build, in Claude Code
+
+A new Claude Code session in `notice_101`, after the first build was finished and committed.
+
+### 8
+
+I pasted GitHub's "quick setup" page for the new, empty repository, with no other text. Claude Code added the remote and pushed `main`.
+
+```text
+Quick setup — if you’ve done this kind of thing before
+or
+
+HTTPS
+
+SSH
+https://github.com/mzahin01/notice_101.git
+Get started by creating a new file or uploading an existing file. We recommend every repository include a README, LICENSE, and .gitignore.
+
+…or create a new repository on the command line
+echo "# notice_101" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/mzahin01/notice_101.git
+git push -u origin main
+…or push an existing repository from the command line
+git remote add origin https://github.com/mzahin01/notice_101.git
+git branch -M main
+git push -u origin main
+ProTip! Use the URL for this page when adding GitHub as a remote.
+```
+
+### 9
+
+I pasted this table of optional improvements, then asked:
+
+```text
+আরও ভালো করা যায় (ঐচ্ছিক, লাভের ক্রমে)
+কী	লাভ	খরচ
+কোডটা নিজে বোঝা, বিশেষ করে notices_controller.dart	ইন্টারভিউতে এটাই সবচেয়ে বড় পার্থক্য গড়বে	২–৩ ঘণ্টা
+একটা integration test: খোলা → সেভ ফেল → Retry, emulator-এ	রিভিউয়ার পুরো flow-এর প্রমাণ দেখবে	এক commit
+Debug switch-কে Riverpod Notifier বানানো	"পুরোটাই Riverpod-ধাঁচ" বলা যাবে	ছোট
+হারানো Retry ঠিক করা: সেভ ফেলের snackbar থাকা অবস্থায় swipe করলে Retry হারিয়ে যায়	ছোট একটা ফাঁক বন্ধ হবে	ছোট
+Golden test: light, dark, বাংলা কার্ড	UI ভেঙে গেলে test ধরবে	মাঝারি
+Stable freezed: এখন 4.0.0-dev.3	Pre-release নিয়ে প্রশ্ন উঠবে না	সম্ভব না-ও হতে পারে, README-তে কারণ লেখা আছে
+```
+
+> ??? explain them as im new in riverpod im a getx guy
+
+### 10
+
+> do all. then polish the @README.md and @AI_PROMPTS.md for submitting fully. and then tell me
+
+This led to the debug switch becoming a Riverpod notifier, the lost-Retry fix, the golden tests and the integration test. Stable `freezed` was checked and still can't resolve on the pinned Flutter (see the README).

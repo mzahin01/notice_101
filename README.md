@@ -36,13 +36,14 @@ flutter run
 Tests, checks and code generation:
 
 ```sh
-fvm flutter test
+fvm flutter test                      # 61 unit, widget and golden tests, no device needed
+fvm flutter test integration_test     # the full flow on a running emulator or phone
 fvm flutter analyze
 fvm dart format --output=none --set-exit-if-changed .
 fvm dart run build_runner build   # only after changing a @freezed / @riverpod / json file
 ```
 
-Generated `*.g.dart` and `*.freezed.dart` files are committed, so a fresh clone runs without code generation. CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs the format check, analyze and the tests on the `.fvmrc` version.
+Generated `*.g.dart` and `*.freezed.dart` files are committed, so a fresh clone runs without code generation. After an intended UI change, refresh the golden images with `fvm flutter test --update-goldens test/goldens`. CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs the format check, analyze and the tests on the `.fvmrc` version.
 
 ## See every state
 
@@ -68,7 +69,7 @@ The mock API answers a GET after **5 seconds** and a save after **0.5 seconds**.
 - `presentation` holds the controller, its state, the screen and widgets. It only imports `domain`. [`architecture_test.dart`](test/guards/architecture_test.dart) fails if any file in `presentation/` imports `data/`.
 - [`main.dart`](lib/main.dart) is the only place that sees both sides. It builds Dio and the mock API and overrides `noticeRepositoryProvider` with the real implementation.
 
-**Riverpod.** `riverpod_annotation` codegen throughout. `NoticesController` is a `@Riverpod(keepAlive: true)` notifier with a plain (non-async) state that carries its own `LoadStatus`. That keeps "refresh failed but the list stays" and "pending saves survive a refresh" simple. With `AsyncValue` they would fight its loading and error semantics. Riverpod 3 retries failed providers by default, which would hide the error state, so `retry` is turned off in `ProviderScope` and in test containers. The controller never touches `BuildContext`. Snackbar messages reach the screen as one-time events, which it reads with `ref.listen`. Each event has a serial number, so the same kind of event twice in a row still fires twice.
+**Riverpod.** `riverpod_annotation` codegen throughout. `NoticesController` is a `@Riverpod(keepAlive: true)` notifier with a plain (non-async) state that carries its own `LoadStatus`. That keeps "refresh failed but the list stays" and "pending saves survive a refresh" simple. With `AsyncValue` they would fight its loading and error semantics. Riverpod 3 retries failed providers by default, which would hide the error state, so `retry` is turned off in `ProviderScope` and in test containers. The controller never touches `BuildContext`. Snackbar messages reach the screen as one-time events, which it reads with `ref.listen`. Each event has a serial number, so the same kind of event twice in a row still fires twice. The debug switch is a notifier too, with an immutable `(failNextLoad, failNextSave)` record as its state. The mock API only sees a small `FaultSource` interface, so the data layer doesn't depend on Riverpod.
 
 **Optimistic updates: confirmed + pending, not a list snapshot.** The controller keeps:
 
@@ -83,10 +84,17 @@ The screen shows *confirmed + pending*. The unread badge is computed from that a
 - *Slow refresh*: each confirmed change gets a tick from a counter. A GET remembers the tick it started at and ignores flags for notices confirmed after that.
 - *Double taps*: a second save for the same notice waits for the first one (one in flight per notice). Tapping an open card only closes it. Mark all read is disabled while it runs.
 - *Several failures close together*: one snackbar, not a queue. Retry retries everything that failed, and skips any notice that already has the wanted value.
+- *Another snackbar replaces Retry* (a swipe's Undo, a failed refresh): the failures are kept, and when that snackbar closes the Retry snackbar comes back. A failure is never left without a way to retry.
 - *Undo of a swipe while its save is in flight*: waits for that save, then sends the reverse, or nothing if the first save failed.
 - In the **Unread** filter, the open card stays visible after being marked read, until it is closed or the filter changes.
 
 Each of these has a test in [`notices_controller_test.dart`](test/features/notices/presentation/notices_controller_test.dart), driven by a fake repository whose calls are completed by hand (`Completer`s). No test waits for a real delay.
+
+**Tests at three levels.**
+
+- *Unit and widget* (`test/`): the controller rules above, the mock API and DTO, time formatting, the screen's states and snackbars. Guard tests check the layer rule and that `en.json` and `bn.json` match.
+- *Golden* ([`test/goldens/`](test/goldens/)): unread, read and opened cards in light, dark and Bangla. Tests draw text in Flutter's block test font, so the images catch layout, colour and wrapping changes, not wording. A 0.5% pixel tolerance absorbs anti-aliasing differences between macOS, where the images are made, and Linux CI.
+- *Integration* ([`integration_test/`](integration_test/save_failure_flow_test.dart)): the real app on a device, with the real 5 s load and 0.5 s save. It arms *Fail next save*, opens an unread notice, checks the rollback and snackbar, taps Retry, then reloads to confirm the save was kept. A tap that misses its target fails the test. It passed on the Pixel 9a emulator (Android 16). CI doesn't run it, because CI has no device.
 
 **Errors never reach the user raw.** Each `NoticeFailure` maps to a translation key in the presentation layer. Offline has its own wording.
 
@@ -110,22 +118,22 @@ Each of these has a test in [`notices_controller_test.dart`](test/features/notic
 | Wireframe's collapsed card shows no body | Collapsed cards show a two-line preview of the body; opening shows the full text. |
 | Mark all read on a narrow phone with large text | It becomes an icon button with a tooltip when the screen is under 400 px wide and text is scaled above 1.2×, so nothing overflows. |
 
-**Versions.** Packages were added with `flutter pub add`. `freezed` resolved to `4.0.0-dev.3`, because the stable 3.x line can't share an analyzer version with `riverpod_generator` 4.0.10. Its API matches freezed 3 (`abstract`/`sealed` classes). `riverpod_lint` was left out because it doesn't resolve alongside the current Riverpod. Newer `build_runner` ignores `--delete-conflicting-outputs`, so plain `build` is enough. Flutter stays on 3.44.0, as pinned.
+**Versions.** Packages were added with `flutter pub add`. `freezed` is on the pre-release `4.0.0-dev.3`, the only version that resolves here. The stable 3.x line can't share an analyzer version with `riverpod_generator` 4.0.10, and stable 4.0.3 needs Dart 3.13, while the pinned Flutter 3.44.0 ships Dart 3.12. Moving to a stable freezed therefore means a Flutter upgrade, which I left for later. Its API matches freezed 3 (`abstract`/`sealed` classes). `riverpod_lint` was left out because it doesn't resolve alongside the current Riverpod. Newer `build_runner` ignores `--delete-conflicting-outputs`, so plain `build` is enough. Flutter stays on 3.44.0, as pinned.
 
 ## What I cut
 
 - **Bundled Bangla font.** The app uses the platform font (Noto Sans Bengali on Android). Bundling one would mean shipping its OFL licence too.
 - **Real dates.** The data only has a time of day, so the card shows "5:30 PM", not "2 h ago" as in the wireframe.
 - **Offline cache of the list.** Notices are fetched on launch, and the full-screen error appears when there is nothing to show.
-- **Integration tests** on a device. Everything is covered with unit and widget tests, and checked by hand on an emulator.
+- **Integration tests in CI.** The device test runs locally on an emulator. CI runs everything else.
 
 ## With more time
 
-- An integration test (`integration_test`) for the full open → fail → Retry flow on a device.
-- Golden tests for light, dark and Bangla cards.
 - Cache the last good list so a cold start offline still shows something.
 - A real "time ago" with dates once the API sends them.
-- Bundle a Bangla font for consistent rendering across devices.
+- Bundle a Bangla font for consistent rendering across devices, and load it in golden tests so they show real glyphs.
+- Run the integration test in CI on an Android emulator.
+- Upgrade Flutter so `freezed` can move to a stable 4.x release.
 
 ## How I built this
 
