@@ -74,3 +74,35 @@ Future<void> pumpFor(WidgetTester tester, [int ms = 500]) async {
     await tester.pump(Duration(milliseconds: ms ~/ 5));
   }
 }
+
+/// Pumps [child] alone in a localized, themed [MaterialApp], for widget and
+/// golden tests that don't need the whole app.
+Future<void> pumpLocalized(
+  WidgetTester tester,
+  Widget child, {
+  Locale locale = en,
+  ThemeData? theme,
+}) async {
+  await tester.pumpWidget(
+    EasyLocalization(
+      supportedLocales: const [en, bn],
+      path: 'assets/translations',
+      assetLoader: const _FileAssetLoader(),
+      startLocale: locale,
+      fallbackLocale: en,
+      saveLocale: false,
+      child: Builder(
+        builder: (context) => MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: theme,
+          locale: context.locale,
+          supportedLocales: context.supportedLocales,
+          localizationsDelegates: context.localizationDelegates,
+          home: Scaffold(body: child),
+        ),
+      ),
+    ),
+  );
+  await tester.pump();
+  await tester.pump();
+}
