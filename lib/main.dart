@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -21,28 +21,28 @@ Future<void> main() async {
   final prefs = await SharedPreferences.getInstance();
 
   runApp(
-    EasyLocalization(
-      supportedLocales: const [Locale('en'), Locale('bn')],
-      path: 'assets/translations',
-      fallbackLocale: const Locale('en'),
-      child: ProviderScope(
-        // Riverpod 3 retries failed providers by default, which would hide
-        // the error state behind endless loading.
-        retry: (_, _) => null,
-        overrides: [
-          sharedPreferencesProvider.overrideWithValue(prefs),
-          // The mock API reads the debug switch, which lives in Riverpod,
-          // so it is built here from the provider's ref.
-          noticeRepositoryProvider.overrideWith((ref) {
-            final api = MockNoticeApi(
-              loadSeed: () => rootBundle.loadString('assets/mock/notices.json'),
-              store: ReadStateStore(prefs),
-              faults: ref.watch(faultSwitchProvider.notifier),
-            );
-            final dio = createDio(adapter: api, isOnline: deviceIsOnline);
-            return DioNoticeRepository(dio);
-          }),
-        ],
+    ProviderScope(
+      // Riverpod 3 retries failed providers by default, which would hide
+      // the error state behind endless loading.
+      retry: (_, _) => null,
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs),
+        // The mock API reads the debug switch, which lives in Riverpod,
+        // so it is built here from the provider's ref.
+        noticeRepositoryProvider.overrideWith((ref) {
+          final api = MockNoticeApi(
+            loadSeed: () => rootBundle.loadString('assets/mock/notices.json'),
+            store: ReadStateStore(prefs),
+            faults: ref.watch(faultSwitchProvider.notifier),
+          );
+          final dio = createDio(adapter: api, isOnline: deviceIsOnline);
+          return DioNoticeRepository(dio);
+        }),
+      ],
+      child: EasyLocalization(
+        supportedLocales: const [Locale('en'), Locale('bn')],
+        path: 'assets/translations',
+        fallbackLocale: const Locale('en'),
         child: const NoticeApp(),
       ),
     ),

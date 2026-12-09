@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -33,7 +33,13 @@ class _NoticeAppState extends ConsumerState<NoticeApp> {
       themeMode: ref.watch(themeModeControllerProvider),
       locale: context.locale,
       supportedLocales: context.supportedLocales,
-      localizationsDelegates: context.localizationDelegates,
+      localizationsDelegates: [
+        // easy_localization's own delegate, then Material, Cupertino and widget
+        // strings from material_ui (Flutter's built-in ones no longer reach
+        // material_ui widgets).
+        ...context.localizationDelegates,
+        ...GlobalMaterialLocalizations.delegates,
+      ],
       routerConfig: _router,
     );
   }

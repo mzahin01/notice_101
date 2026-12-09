@@ -7,9 +7,9 @@ import 'package:notice_101/core/l10n/formats.dart';
 /// Looks keys up in the real translation file, so the test checks the words
 /// people will see.
 Translate translator(String lang) {
-  final map =
-      jsonDecode(File('assets/translations/$lang.json').readAsStringSync())
-          as Map<String, dynamic>;
+  final map = jsonDecode(
+    File('assets/translations/$lang.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
   return (key) {
     Object? node = map;
     for (final part in key.split('.')) {

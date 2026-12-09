@@ -19,9 +19,9 @@ void main() {
   };
 
   test('the mock JSON parses into 12 notices, 6 unread', () {
-    final json =
-        jsonDecode(File('assets/mock/notices.json').readAsStringSync())
-            as Map<String, dynamic>;
+    final json = jsonDecode(
+      File('assets/mock/notices.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
     final notices = [
       for (final item in json['notices'] as List<dynamic>)
         NoticeDto.fromJson(item as Map<String, dynamic>).toDomain(),

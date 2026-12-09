@@ -4,9 +4,9 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 Set<String> keysOf(String lang) {
-  final json =
-      jsonDecode(File('assets/translations/$lang.json').readAsStringSync())
-          as Map<String, dynamic>;
+  final json = jsonDecode(
+    File('assets/translations/$lang.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
   final keys = <String>{};
   void walk(Map<String, dynamic> node, String prefix) {
     for (final MapEntry(:key, :value) in node.entries) {

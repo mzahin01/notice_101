@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:notice_101/app/app.dart';
@@ -23,9 +23,9 @@ class _FileAssetLoader extends AssetLoader {
   @override
   Future<Map<String, dynamic>?> load(String path, Locale locale) async {
     final lang = locale.languageCode;
-    return _cache[lang] ??=
-        jsonDecode(File('assets/translations/$lang.json').readAsStringSync())
-            as Map<String, dynamic>;
+    return _cache[lang] ??= jsonDecode(
+      File('assets/translations/$lang.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
   }
 }
 
@@ -46,19 +46,19 @@ Future<void> pumpNoticeApp(
   SharedPreferences.setMockInitialValues({});
   final prefs = await SharedPreferences.getInstance();
   await tester.pumpWidget(
-    EasyLocalization(
-      supportedLocales: const [en, bn],
-      path: 'assets/translations',
-      assetLoader: const _FileAssetLoader(),
-      startLocale: locale,
-      fallbackLocale: en,
-      saveLocale: false,
-      child: ProviderScope(
-        retry: (_, _) => null,
-        overrides: [
-          sharedPreferencesProvider.overrideWithValue(prefs),
-          noticeRepositoryProvider.overrideWithValue(repo),
-        ],
+    ProviderScope(
+      retry: (_, _) => null,
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs),
+        noticeRepositoryProvider.overrideWithValue(repo),
+      ],
+      child: EasyLocalization(
+        supportedLocales: const [en, bn],
+        path: 'assets/translations',
+        assetLoader: const _FileAssetLoader(),
+        startLocale: locale,
+        fallbackLocale: en,
+        saveLocale: false,
         child: const NoticeApp(),
       ),
     ),
@@ -97,7 +97,10 @@ Future<void> pumpLocalized(
           theme: theme,
           locale: context.locale,
           supportedLocales: context.supportedLocales,
-          localizationsDelegates: context.localizationDelegates,
+          localizationsDelegates: [
+            ...context.localizationDelegates,
+            ...GlobalMaterialLocalizations.delegates,
+          ],
           home: Scaffold(body: child),
         ),
       ),

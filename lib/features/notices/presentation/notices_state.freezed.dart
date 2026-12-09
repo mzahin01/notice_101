@@ -29,16 +29,21 @@ $NoticesStateCopyWith<NoticesState> get copyWith => _$NoticesStateCopyWithImpl<N
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is NoticesState&&(identical(other.status, status) || other.status == status)&&(identical(other.loadFailure, loadFailure) || other.loadFailure == loadFailure)&&(identical(other.isRefreshing, isRefreshing) || other.isRefreshing == isRefreshing)&&const DeepCollectionEquality().equals(other.confirmed, confirmed)&&const DeepCollectionEquality().equals(other.pending, pending)&&(identical(other.isMarkingAll, isMarkingAll) || other.isMarkingAll == isMarkingAll)&&(identical(other.filter, filter) || other.filter == filter)&&(identical(other.category, category) || other.category == category)&&(identical(other.expandedId, expandedId) || other.expandedId == expandedId)&&(identical(other.event, event) || other.event == event));
+  final _this = this as NoticesState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is NoticesState&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.loadFailure, _this.loadFailure) || other.loadFailure == _this.loadFailure)&&(identical(other.isRefreshing, _this.isRefreshing) || other.isRefreshing == _this.isRefreshing)&&const DeepCollectionEquality().equals(other.confirmed, _this.confirmed)&&const DeepCollectionEquality().equals(other.pending, _this.pending)&&(identical(other.isMarkingAll, _this.isMarkingAll) || other.isMarkingAll == _this.isMarkingAll)&&(identical(other.filter, _this.filter) || other.filter == _this.filter)&&(identical(other.category, _this.category) || other.category == _this.category)&&(identical(other.expandedId, _this.expandedId) || other.expandedId == _this.expandedId)&&(identical(other.event, _this.event) || other.event == _this.event));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,status,loadFailure,isRefreshing,const DeepCollectionEquality().hash(confirmed),const DeepCollectionEquality().hash(pending),isMarkingAll,filter,category,expandedId,event);
+int get hashCode {
+  final _this = this as NoticesState;
+  return Object.hash(runtimeType,_this.status,_this.loadFailure,_this.isRefreshing,const DeepCollectionEquality().hash(_this.confirmed),const DeepCollectionEquality().hash(_this.pending),_this.isMarkingAll,_this.filter,_this.category,_this.expandedId,_this.event);
+}
 
 @override
 String toString() {
-  return 'NoticesState(status: $status, loadFailure: $loadFailure, isRefreshing: $isRefreshing, confirmed: $confirmed, pending: $pending, isMarkingAll: $isMarkingAll, filter: $filter, category: $category, expandedId: $expandedId, event: $event)';
+  final _this = this as NoticesState;
+  return 'NoticesState(status: ${_this.status}, loadFailure: ${_this.loadFailure}, isRefreshing: ${_this.isRefreshing}, confirmed: ${_this.confirmed}, pending: ${_this.pending}, isMarkingAll: ${_this.isMarkingAll}, filter: ${_this.filter}, category: ${_this.category}, expandedId: ${_this.expandedId}, event: ${_this.event})';
 }
 
 
@@ -260,16 +265,18 @@ _$NoticesStateCopyWith<_NoticesState> get copyWith => __$NoticesStateCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _NoticesState&&(identical(other.status, status) || other.status == status)&&(identical(other.loadFailure, loadFailure) || other.loadFailure == loadFailure)&&(identical(other.isRefreshing, isRefreshing) || other.isRefreshing == isRefreshing)&&const DeepCollectionEquality().equals(other._confirmed, _confirmed)&&const DeepCollectionEquality().equals(other._pending, _pending)&&(identical(other.isMarkingAll, isMarkingAll) || other.isMarkingAll == isMarkingAll)&&(identical(other.filter, filter) || other.filter == filter)&&(identical(other.category, category) || other.category == category)&&(identical(other.expandedId, expandedId) || other.expandedId == expandedId)&&(identical(other.event, event) || other.event == event));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _NoticesState&&(identical(other.status, status) || other.status == status)&&(identical(other.loadFailure, loadFailure) || other.loadFailure == loadFailure)&&(identical(other.isRefreshing, isRefreshing) || other.isRefreshing == isRefreshing)&&const DeepCollectionEquality().equals(other.confirmed, _confirmed)&&const DeepCollectionEquality().equals(other.pending, _pending)&&(identical(other.isMarkingAll, isMarkingAll) || other.isMarkingAll == isMarkingAll)&&(identical(other.filter, filter) || other.filter == filter)&&(identical(other.category, category) || other.category == category)&&(identical(other.expandedId, expandedId) || other.expandedId == expandedId)&&(identical(other.event, event) || other.event == event));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,status,loadFailure,isRefreshing,const DeepCollectionEquality().hash(_confirmed),const DeepCollectionEquality().hash(_pending),isMarkingAll,filter,category,expandedId,event);
+int get hashCode {
+    return Object.hash(runtimeType,status,loadFailure,isRefreshing,const DeepCollectionEquality().hash(_confirmed),const DeepCollectionEquality().hash(_pending),isMarkingAll,filter,category,expandedId,event);
+}
 
 @override
 String toString() {
-  return 'NoticesState(status: $status, loadFailure: $loadFailure, isRefreshing: $isRefreshing, confirmed: $confirmed, pending: $pending, isMarkingAll: $isMarkingAll, filter: $filter, category: $category, expandedId: $expandedId, event: $event)';
+    return 'NoticesState(status: $status, loadFailure: $loadFailure, isRefreshing: $isRefreshing, confirmed: $confirmed, pending: $pending, isMarkingAll: $isMarkingAll, filter: $filter, category: $category, expandedId: $expandedId, event: $event)';
 }
 
 
