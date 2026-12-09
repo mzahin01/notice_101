@@ -11,6 +11,7 @@ The brief asks for every prompt, one by one. They're all below, word for word, a
 | Publish | Claude Code | 8 | Connected the GitHub repository and pushed. |
 | Improve | Claude Code | 9–10 | Explained the remaining ideas for someone coming from GetX. Then made the debug switch a Riverpod notifier, fixed a lost Retry snackbar, and added golden tests and an integration test that runs on a device. |
 | Migrate | Claude Code | 11 | Moved to the latest stable Flutter (3.50.2), upgraded every package (freezed is now stable 4.0.3), added `riverpod_lint`, retook every screenshot and the recording, and shortened the README and this log. |
+| Finish | Claude Code | 12 | Added my own "My part" text to the README. |
 
 What confirms the app works: the tests, `flutter analyze` and the runs on a real emulator.
 
@@ -575,3 +576,13 @@ Stable freezed: এখন 4.0.0-dev.3	Pre-release নিয়ে প্রশ�
 > migrate this to latest stable Flutter. And do a build and test and if the assignment PDF doesn't require the exact prompts, then just make a summary of the full thing and Don't keep raw chats there. Just write an overall idea what that is and also make the readme.md concise and easy to read. And then by using the latest stable Flutter, which is currently 3.50.2, I guess, do all the screenshots again fully and update the readme and AI prompts accordingly. Based on the assignment requirements.
 
 The brief requires "all prompts in a file one by one", so every prompt stays above, word for word. The summary gives the overall picture, and the long pastes are folded.
+
+### Finish, in Claude Code
+
+**12.**
+
+> - **My part:** I set the requirements and reviewed the plan, ran the app on an
+>   emulator to check every state, and read the controller and tests closely enough
+>   to explain them.
+
+I pasted my own "My part" text, and Claude Code put it in the README in place of the TODO.
