@@ -1,43 +1,53 @@
 # AI usage log
 
-Every prompt used to plan and build Notice 101, in order and word for word.
-Planning happened in Claude chat; the code was written with Claude Code.
+The brief asks for every prompt, one by one. They're all below, word for word, after a short summary of how the work went. Long pasted texts are folded; click to open them.
 
-| Stage | Prompts |
-|---|---|
-| Planning, in Claude chat | 1–5 |
-| Building, in Claude Code | 6–7 |
-| After the build, in Claude Code | 8–10 |
+## Summary
 
-## Planning, in Claude chat
+| Stage | Tool | Prompts | What happened |
+|---|---|---|---|
+| Plan | Claude chat | 1–5 | Read the brief, chose the stack, and listed what a strong submission needs (FVM, light/dark, Dio, localization). Claude then wrote one detailed build prompt, based on the brief and the patterns in my KheleShikhi app. |
+| Build | Claude Code | 6–7 | Claude Code worked through that prompt in phases: setup, data layer, list, optimistic updates, polish, bonus features, checks, docs. It committed after each phase and captured real screenshots on an emulator. |
+| Publish | Claude Code | 8 | Connected the GitHub repository and pushed. |
+| Improve | Claude Code | 9–10 | Explained the remaining ideas for someone coming from GetX. Then made the debug switch a Riverpod notifier, fixed a lost Retry snackbar, and added golden tests and an integration test that runs on a device. |
+| Migrate | Claude Code | 11 | Moved to the latest stable Flutter (3.50.2), upgraded every package (freezed is now stable 4.0.3), added `riverpod_lint`, retook every screenshot and the recording, and shortened the README and this log. |
 
-### 1
+What confirms the app works: the tests, `flutter analyze` and the runs on a real emulator.
+
+## Prompts
+
+### Plan, in Claude chat
+
+**1.**
 
 > I think the assessment code I am going to make it later. Just tell me in short what it is trying, and wanting, and tell it shortly to me, and which stack should I use.
 
-### 2
+**2.**
 
 > too easy?
 
-### 3
+**3.**
 
 > tell me everything i should have.
 
-### 4
+**4.**
 
 > fvm? and anything such? see my nerdbro what it has that can be added like arb files setup, light dark, dio etc etc
 
-### 5
+**5.**
 
 > It is using getx, and now I want you to write me the full prompt where you will be telling the Claude Code to open a new repository in the darts folder, and on there make a new Flutter project, and the full task what we have discussed here, and it will find the nerd bro repository on that same folder, and whatever inspiration does it needs, and do everything that the work task PDF is asking for. Go in as deep details as you can and write me the prompt.
 
-## Building, in Claude Code
+### Build, in Claude Code
 
-### 6
+**6.**
 
 > Read notice_101_prompt.md and do everything in it. and for now use fvm 3.44.0 the current one, dont upgrade it
 
-### 7: the contents of `notice_101_prompt.md`, referenced by prompt 6
+**7.** The file `notice_101_prompt.md` that prompt 6 points to: the build prompt written in prompt 5. It sets out the stack, architecture, mock API, the optimistic-update rules, tests, docs and the build phases.
+
+<details>
+<summary>Full text of <code>notice_101_prompt.md</code></summary>
 
 ````markdown
 # Build "Notice 101": Flutter assessment for 10 Minute School
@@ -496,13 +506,14 @@ In Bangla, short:
 Start with phase 1 now.
 ````
 
-## After the build, in Claude Code
+</details>
 
-A new Claude Code session in `notice_101`, after the first build was finished and committed.
+### Publish, in Claude Code
 
-### 8
+**8.** GitHub's "quick setup" page for the new, empty repository, pasted with no other text.
 
-I pasted GitHub's "quick setup" page for the new, empty repository, with no other text. Claude Code added the remote and pushed `main`.
+<details>
+<summary>Pasted text</summary>
 
 ```text
 Quick setup — if you’ve done this kind of thing before
@@ -529,9 +540,14 @@ git push -u origin main
 ProTip! Use the URL for this page when adding GitHub as a remote.
 ```
 
-### 9
+</details>
 
-I pasted this table of optional improvements, then asked:
+### Improve, in Claude Code
+
+**9.** A table of optional improvements, pasted, followed by my question.
+
+<details>
+<summary>Pasted table</summary>
 
 ```text
 আরও ভালো করা যায় (ঐচ্ছিক, লাভের ক্রমে)
@@ -544,10 +560,18 @@ Golden test: light, dark, বাংলা কার্ড	UI ভেঙে গে
 Stable freezed: এখন 4.0.0-dev.3	Pre-release নিয়ে প্রশ্ন উঠবে না	সম্ভব না-ও হতে পারে, README-তে কারণ লেখা আছে
 ```
 
+</details>
+
 > ??? explain them as im new in riverpod im a getx guy
 
-### 10
+**10.**
 
 > do all. then polish the @README.md and @AI_PROMPTS.md for submitting fully. and then tell me
 
-This led to the debug switch becoming a Riverpod notifier, the lost-Retry fix, the golden tests and the integration test. Stable `freezed` was checked and still can't resolve on the pinned Flutter (see the README).
+### Migrate, in Claude Code
+
+**11.**
+
+> migrate this to latest stable Flutter. And do a build and test and if the assignment PDF doesn't require the exact prompts, then just make a summary of the full thing and Don't keep raw chats there. Just write an overall idea what that is and also make the readme.md concise and easy to read. And then by using the latest stable Flutter, which is currently 3.50.2, I guess, do all the screenshots again fully and update the readme and AI prompts accordingly. Based on the assignment requirements.
+
+The brief requires "all prompts in a file one by one", so every prompt stays above, word for word. The summary gives the overall picture, and the long pastes are folded.
