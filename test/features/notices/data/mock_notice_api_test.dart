@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:dio/dio.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:notice_101/core/debug/fault_switch.dart';
 import 'package:notice_101/core/network/dio_client.dart';
@@ -12,6 +13,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   late SharedPreferences prefs;
+  late ProviderContainer container;
   late FaultSwitch faults;
   var online = true;
 
@@ -32,7 +34,9 @@ void main() {
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
     prefs = await SharedPreferences.getInstance();
-    faults = FaultSwitch();
+    container = ProviderContainer();
+    addTearDown(container.dispose);
+    faults = container.read(faultSwitchProvider.notifier);
     online = true;
   });
 
@@ -86,7 +90,7 @@ void main() {
 
   test('a failed save is neither applied nor stored', () async {
     final (:api, :repo, :dio) = build();
-    faults.failNextSave = true;
+    faults.setFailNextSave(true);
     await expectLater(
       repo.markRead('n_001'),
       throwsA(isA<ServerFailure>().having((f) => f.statusCode, 'status', 500)),
@@ -101,17 +105,21 @@ void main() {
 
   test('a debug load failure happens exactly once', () async {
     final (:api, :repo, :dio) = build();
-    faults.failNextLoad = true;
+    faults.setFailNextLoad(true);
     await expectLater(repo.fetchNotices(), throwsA(isA<ServerFailure>()));
-    expect(faults.failNextLoad, isFalse, reason: 'it turns itself off');
+    expect(
+      container.read(faultSwitchProvider).failNextLoad,
+      isFalse,
+      reason: 'it turns itself off',
+    );
     expect(await repo.fetchNotices(), hasLength(12));
   });
 
   test('a debug save failure happens exactly once', () async {
     final (:api, :repo, :dio) = build();
-    faults.failNextSave = true;
+    faults.setFailNextSave(true);
     await expectLater(repo.markAllRead(), throwsA(isA<ServerFailure>()));
-    expect(faults.failNextSave, isFalse);
+    expect(container.read(faultSwitchProvider).failNextSave, isFalse);
     expect(await repo.markAllRead(), 6);
   });
 

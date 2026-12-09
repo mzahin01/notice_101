@@ -20,14 +20,6 @@ Future<void> main() async {
   await EasyLocalization.ensureInitialized();
   final prefs = await SharedPreferences.getInstance();
 
-  final faults = FaultSwitch();
-  final api = MockNoticeApi(
-    loadSeed: () => rootBundle.loadString('assets/mock/notices.json'),
-    store: ReadStateStore(prefs),
-    faults: faults,
-  );
-  final dio = createDio(adapter: api, isOnline: deviceIsOnline);
-
   runApp(
     EasyLocalization(
       supportedLocales: const [Locale('en'), Locale('bn')],
@@ -39,8 +31,17 @@ Future<void> main() async {
         retry: (_, _) => null,
         overrides: [
           sharedPreferencesProvider.overrideWithValue(prefs),
-          faultSwitchProvider.overrideWithValue(faults),
-          noticeRepositoryProvider.overrideWithValue(DioNoticeRepository(dio)),
+          // The mock API reads the debug switch, which lives in Riverpod,
+          // so it is built here from the provider's ref.
+          noticeRepositoryProvider.overrideWith((ref) {
+            final api = MockNoticeApi(
+              loadSeed: () => rootBundle.loadString('assets/mock/notices.json'),
+              store: ReadStateStore(prefs),
+              faults: ref.watch(faultSwitchProvider.notifier),
+            );
+            final dio = createDio(adapter: api, isOnline: deviceIsOnline);
+            return DioNoticeRepository(dio);
+          }),
         ],
         child: const NoticeApp(),
       ),

@@ -39,7 +39,7 @@ class MockNoticeApi implements HttpClientAdapter {
 
   final Future<String> Function() _loadSeed;
   final ReadStateStore _store;
-  final FaultSwitch _faults;
+  final FaultSource _faults;
   final Duration getDelay;
   final Duration postDelay;
 

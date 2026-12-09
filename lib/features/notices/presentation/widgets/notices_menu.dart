@@ -79,54 +79,49 @@ class _DebugSheet extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final faults = ref.watch(faultSwitchProvider);
+    final switches = ref.read(faultSwitchProvider.notifier);
     final text = Theme.of(context).textTheme;
     return SafeArea(
       child: SingleChildScrollView(
         padding: const EdgeInsets.only(bottom: AppSpacing.lg),
-        child: ListenableBuilder(
-          listenable: faults,
-          builder: (context, _) => Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Padding(
-                padding: AppSpacing.page,
-                child: Text(context.tr('debug.title'), style: text.titleLarge),
-              ),
-              Padding(
-                padding: AppSpacing.page,
-                child: Text(
-                  context.tr('debug.subtitle'),
-                  style: text.bodyMedium,
-                ),
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              SwitchListTile(
-                key: const ValueKey('debug-fail-load'),
-                title: Text(context.tr('debug.fail_load')),
-                subtitle: Text(context.tr('debug.fail_load_hint')),
-                value: faults.failNextLoad,
-                onChanged: (value) => faults.failNextLoad = value,
-              ),
-              SwitchListTile(
-                key: const ValueKey('debug-fail-save'),
-                title: Text(context.tr('debug.fail_save')),
-                subtitle: Text(context.tr('debug.fail_save_hint')),
-                value: faults.failNextSave,
-                onChanged: (value) => faults.failNextSave = value,
-              ),
-              ListTile(
-                key: const ValueKey('debug-reload'),
-                leading: const Icon(Icons.restart_alt_rounded),
-                title: Text(context.tr('debug.reload')),
-                subtitle: Text(context.tr('debug.reload_hint')),
-                onTap: () {
-                  Navigator.of(context).pop();
-                  ref.invalidate(noticesControllerProvider);
-                },
-              ),
-            ],
-          ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: AppSpacing.page,
+              child: Text(context.tr('debug.title'), style: text.titleLarge),
+            ),
+            Padding(
+              padding: AppSpacing.page,
+              child: Text(context.tr('debug.subtitle'), style: text.bodyMedium),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            SwitchListTile(
+              key: const ValueKey('debug-fail-load'),
+              title: Text(context.tr('debug.fail_load')),
+              subtitle: Text(context.tr('debug.fail_load_hint')),
+              value: faults.failNextLoad,
+              onChanged: switches.setFailNextLoad,
+            ),
+            SwitchListTile(
+              key: const ValueKey('debug-fail-save'),
+              title: Text(context.tr('debug.fail_save')),
+              subtitle: Text(context.tr('debug.fail_save_hint')),
+              value: faults.failNextSave,
+              onChanged: switches.setFailNextSave,
+            ),
+            ListTile(
+              key: const ValueKey('debug-reload'),
+              leading: const Icon(Icons.restart_alt_rounded),
+              title: Text(context.tr('debug.reload')),
+              subtitle: Text(context.tr('debug.reload_hint')),
+              onTap: () {
+                Navigator.of(context).pop();
+                ref.invalidate(noticesControllerProvider);
+              },
+            ),
+          ],
         ),
       ),
     );
