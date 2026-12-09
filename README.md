@@ -43,7 +43,7 @@ fvm dart format --output=none --set-exit-if-changed .
 fvm dart run build_runner build   # only after changing a @freezed / @riverpod / json file
 ```
 
-Generated `*.g.dart` and `*.freezed.dart` files are committed, so a fresh clone runs without code generation. After an intended UI change, refresh the golden images with `fvm flutter test --update-goldens test/goldens`. CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs the format check, analyze and the tests on the `.fvmrc` version.
+Generated `*.g.dart` and `*.freezed.dart` files are committed, so a fresh clone runs without code generation. After an intended UI change, refresh the golden images with `fvm flutter test --update-goldens test/goldens`. CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs the format check, analyze and the tests on the `.fvmrc` version, with the golden images checked in a separate macOS job.
 
 ## See every state
 
@@ -93,7 +93,7 @@ Each of these has a test in [`notices_controller_test.dart`](test/features/notic
 **Tests at three levels.**
 
 - *Unit and widget* (`test/`): the controller rules above, the mock API and DTO, time formatting, the screen's states and snackbars. Guard tests check the layer rule and that `en.json` and `bn.json` match.
-- *Golden* ([`test/goldens/`](test/goldens/)): unread, read and opened cards in light, dark and Bangla. Tests draw text in Flutter's block test font, so the images catch layout, colour and wrapping changes, not wording. A 0.5% pixel tolerance absorbs anti-aliasing differences between macOS, where the images are made, and Linux CI.
+- *Golden* ([`test/goldens/`](test/goldens/)): unread, read and opened cards in light, dark and Bangla. Tests draw text in Flutter's block test font, so the images catch layout, colour and wrapping changes, not wording. Text renders slightly differently on Linux, so the images are made on macOS and CI checks them on a macOS runner, with a 0.5% pixel tolerance for anti-aliasing.
 - *Integration* ([`integration_test/`](integration_test/save_failure_flow_test.dart)): the real app on a device, with the real 5 s load and 0.5 s save. It arms *Fail next save*, opens an unread notice, checks the rollback and snackbar, taps Retry, then reloads to confirm the save was kept. A tap that misses its target fails the test. It passed on the Pixel 9a emulator (Android 16). CI doesn't run it, because CI has no device.
 
 **Errors never reach the user raw.** Each `NoticeFailure` maps to a translation key in the presentation layer. Offline has its own wording.

@@ -1,0 +1,4 @@
+tags:
+  # Golden image tests. Made on macOS and checked on macOS, since text
+  # renders slightly differently on Linux. See .github/workflows/ci.yml.
+  golden:

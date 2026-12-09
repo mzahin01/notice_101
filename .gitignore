@@ -46,3 +46,6 @@ app.*.map.json
 
 # FVM
 .fvm/
+
+# Golden test failure images
+test/goldens/failures/

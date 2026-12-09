@@ -3,9 +3,10 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// Golden images are made on macOS and checked on Linux CI. Anti-aliasing at
-/// rounded corners differs a little between them, so allow a tiny share of
-/// pixels to differ. A real layout or colour change moves far more.
+/// Golden images are made and checked on macOS (text renders differently on
+/// Linux, so CI checks them on a macOS runner). Anti-aliasing can still vary
+/// a little between Macs, so allow a tiny share of pixels to differ. A real
+/// layout or colour change moves far more.
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   final local = goldenFileComparator;
   if (local is LocalFileComparator) {
